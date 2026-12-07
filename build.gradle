@@ -1,0 +1,29 @@
+allprojects {
+    group = 'de.hsh.se1'
+    version = '1.0.0'
+
+    repositories {
+        mavenCentral()
+    }
+}
+
+subprojects {
+    plugins.withType(JavaPlugin) {
+        java {
+            toolchain {
+                languageVersion = JavaLanguageVersion.of(17)
+            }
+        }
+        tasks.withType(JavaCompile).configureEach {
+            options.encoding = 'UTF-8'
+        }
+		dependencies {
+            testImplementation 'org.junit.jupiter:junit-jupiter:5.13.4'
+			testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+        }
+		test {
+            useJUnitPlatform()
+        }
+    }
+}
+

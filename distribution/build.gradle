@@ -1,0 +1,40 @@
+plugins {
+    id 'distribution'
+}
+
+distributions {
+    main {
+        distributionBaseName = 'editor'
+
+        contents {
+            into('lib') {
+                from({
+				    // Alle von "gui" benötigten Jars, inklusive aller transitiv benötigten Jars
+                    project(':gui').configurations.runtimeClasspath  
+                })
+    			from({
+				    // Und die "gui.jar" selbst:
+				    project(':gui').tasks.named('jar')
+				})
+            }
+            into('data') {
+                from('other/text.txt')
+            }
+        }
+    }
+}
+
+tasks.named('distZip') {
+    archiveFileName = "editor-${version}.zip"
+
+    dependsOn(
+        ':dbzugriff:build',
+        ':anwendung:build',
+        ':gui:build'
+    )
+	doLast {
+    	def relPath = rootProject.projectDir.toPath()
+                .relativize(archiveFile.get().asFile.toPath())
+	    println "ZIP erzeugt: ${relPath}"
+	}
+}

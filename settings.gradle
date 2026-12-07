@@ -1,0 +1,6 @@
+rootProject.name = 'editor'
+
+include 'dbzugriff'
+include 'anwendung'
+include 'gui'
+include 'distribution'

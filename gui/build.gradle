@@ -1,0 +1,14 @@
+plugins {
+    id 'application'
+}
+
+dependencies {
+    implementation project(':anwendung')
+    //implementation project(':dbzugriff')
+
+    //implementation 'commons-logging:commons-logging:1.3.4'
+}
+
+application {
+    mainClass = 'de.demo.gui.EditorApp'
+}
