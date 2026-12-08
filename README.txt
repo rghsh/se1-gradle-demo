@@ -118,8 +118,8 @@ Es erscheint:
 	Daemon will be stopped at the end of the build
 	> Task :anwendung:clean
 	> Task :dbzugriff:clean
-	> Task :distribution:clean
-	> Task :gui:clean
+	> Task :distribution:clean UP-TO-DATE
+	> Task :gui:clean UP-TO-DATE
 	> Task :dbzugriff:compileJava
 	> Task :anwendung:compileJava
 	> Task :anwendung:processResources NO-SOURCE
@@ -146,24 +146,28 @@ Es erscheint:
 	> Task :gui:processResources NO-SOURCE
 	> Task :gui:classes
 	> Task :gui:jar
-	> Task :gui:startScripts
-	> Task :gui:distTar
-	> Task :gui:distZip
-	> Task :gui:assemble
 	> Task :gui:compileTestJava
 	> Task :gui:processTestResources NO-SOURCE
 	> Task :gui:testClasses
 	> Task :gui:test
+
+	> Task :distribution:testAggregateTestReport
+	Report: [...]\distribution\build\reports\tests\test\aggregated-results\index.html
+
+	> Task :gui:startScripts
+	> Task :gui:distTar
+	> Task :gui:distZip
+	> Task :gui:assemble
 	> Task :gui:check
 	> Task :gui:build
 
 	> Task :distribution:distZip
 	ZIP erzeugt: distribution\build\distributions\editor-1.0.0.zip
 
-	BUILD SUCCESSFUL in 14s
-	20 actionable tasks: 20 executed
+	BUILD SUCCESSFUL in 12s
+	21 actionable tasks: 19 executed, 2 up-to-date
 
-Das heißt, alle drei Teilprojekte wurden compiliert und es wurden jeweils jar-Dateien erzeugt. Aus den jar-Dateien und weiteren Artefakten wurde anschließend eine ZIP-Datei erzeugt, die nun auslieferungsfähig in distribution\build\distributions\editor-1.0.0.zip liegt.
+Das heißt, alle drei Teilprojekte wurden compiliert und es wurden jeweils jar-Dateien erzeugt. Aus den jar-Dateien und weiteren Artefakten wurde anschließend eine ZIP-Datei erzeugt, die nun auslieferungsfähig in distribution\build\distributions\editor-1.0.0.zip liegt. Außerdem wurden alle Tests ausgeführt. Der Sammel-Testreport liegt in distribution\build\reports\tests\test\aggregated-results\index.html.
 
 Schauen Sie sich nun die verschiedenen Teilprojekte und deren *.gradle-Dateien genau an. Gradle basiert auf mächtigen Plugins, die bereits viele Voreinstellungen vornehmen, so dass in den meisten Fällen nur eine sehr kurze build.gradle Datei benötigt wird. Bspw. für das Teilprojekt dbzugriff:
 
@@ -246,7 +250,7 @@ So oder so ähnlich funktionieren viele Buildwerkzeuge (make, ant, maven, ...), 
 C. Execution. Erst jetzt wird der Task-Graph in der vom Modell-Graphen definierten Reihenfolge ausgeführt. Insb. werden erst jetzt doFirst- und doLast-Blöcke ausgeführt.
 
 
-Die buid.gradle Datei im Hauptverzeichnis (das sog. "rootProject") kann Einstellungen vornehmen, die für alle Subprojekte mit bestimmten Bedingungen gelten sollen. Das folgende legt für die drei Subprojekte dbzugriff, anwendung und gui die Java-Version und die Quelltextcodierung fest. Außerdem wird für alle drei Subprojekte die Verwendung der JUnit-Plattform zur Ausführung von Tests konfiguriert:
+Die build.gradle Datei im Hauptverzeichnis (das sog. "rootProject") kann Einstellungen vornehmen, die für alle Subprojekte mit bestimmten Bedingungen gelten sollen. Das folgende legt für die drei Subprojekte dbzugriff, anwendung und gui die Java-Version und die Quelltextcodierung fest. Außerdem wird für alle drei Subprojekte die Verwendung der JUnit-Plattform zur Ausführung von Tests konfiguriert:
 	subprojects {
 		plugins.withType(JavaPlugin) {
 			java {
