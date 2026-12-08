@@ -108,19 +108,19 @@ Hiervon benötigen Sie je nach System entweder das Shell-Skript gradlew oder das
 2. Build mit Gradle
 ----------------------------------
 
-./gradlew --no-daemon clean :distribution:distZip
+./gradlew --no-daemon clean build
 
-Dieses Kommando führt die sog. "Tasks" clean und :distribution:distZip aus. 
+Dieses Kommando führt die sog. "Tasks" clean und build aus. 
 - Die Task clean wird für alle Subprojekte ausgeführt.
-- Die Task distzip wird durch das vorangestellten :distribution: nur für das distribution-Teilprojekt ausgeführt.
+- Die Task build wird für alle Subprojekte ausgeführt.
 
 Es erscheint:
-	$ ./gradlew --no-daemon clean :distribution:distZip
+	$ ./gradlew --no-daemon clean build
 	Daemon will be stopped at the end of the build
 	> Task :anwendung:clean
 	> Task :dbzugriff:clean
-	> Task :distribution:clean UP-TO-DATE
-	> Task :gui:clean UP-TO-DATE
+	> Task :distribution:clean
+	> Task :gui:clean
 	> Task :dbzugriff:compileJava
 	> Task :anwendung:compileJava
 	> Task :anwendung:processResources NO-SOURCE
@@ -147,13 +147,14 @@ Es erscheint:
 	> Task :gui:processResources NO-SOURCE
 	> Task :gui:classes
 	> Task :gui:jar
+	> Task :distribution:distTar
 	> Task :gui:compileTestJava
 	> Task :gui:processTestResources NO-SOURCE
 	> Task :gui:testClasses
 	> Task :gui:test
 
 	> Task :distribution:testAggregateTestReport
-	Report: [...]\distribution\build\reports\tests\test\aggregated-results\index.html
+	Report: D:\ws\github_rghsh_se1-gradle-demo\distribution\build\reports\tests\test\aggregated-results\index.html
 
 	> Task :gui:startScripts
 	> Task :gui:distTar
@@ -165,8 +166,12 @@ Es erscheint:
 	> Task :distribution:distZip
 	ZIP erzeugt: distribution\build\distributions\editor-1.0.0.zip
 
+	> Task :distribution:assemble
+	> Task :distribution:check UP-TO-DATE
+	> Task :distribution:build
+
 	BUILD SUCCESSFUL in 12s
-	21 actionable tasks: 19 executed, 2 up-to-date
+	22 actionable tasks: 22 executed
 
 Das heißt, alle drei Teilprojekte wurden compiliert und es wurden jeweils jar-Dateien erzeugt. Aus den jar-Dateien und weiteren Artefakten wurde anschließend eine ZIP-Datei erzeugt, die nun auslieferungsfähig in distribution\build\distributions\editor-1.0.0.zip liegt. Außerdem wurden alle Tests ausgeführt. Der Sammel-Testreport liegt in distribution\build\reports\tests\test\aggregated-results\index.html.
 

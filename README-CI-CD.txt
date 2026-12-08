@@ -10,5 +10,5 @@ In diesem kleinen Beispielprojekt liegen im Verzeichnis .github/workflows zwei D
 
 Der Workflow ci.yml definiert eine einfache Continuous Integration Pipeline, die automatisch nach jedem Einchecken einer neuen Version auf github ausgeführt wird. Der Testreport wird als Artefakt veröffentlicht, so dass alle Teammitglieder sehen können, wie der Status des Projekts nach der versuchten Integration ist.
 
-Der Workflow release.yml definiert einen zusätzlichen Step, der die auslieferungsfähige ZIP-Datei als "Release" veröffentlicht. Dazu muss man beim Pushen (ausschließlich auf den master Branch) ein Tag mit angeben. Das Release wird dann diesem Tag zugeordnet.
+Der Workflow release.yml wird nur bei git pushes auf dem Master-Branch mit Tag ausgeführt. Er definiert einen zusätzlichen Step, der die auslieferungsfähige ZIP-Datei als "Release" veröffentlicht. 
 
