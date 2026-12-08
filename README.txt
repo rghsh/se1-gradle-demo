@@ -12,6 +12,11 @@ Laden Sie die Datei GradleAufgabe.zip herunter.
 
 Nach dem Entpacken der ZIP-Datei sieht Ihr Arbeitsverzeichnis so aus:
 	.
+	├── .github
+	│   └── workflows
+	│       ├── ci.yml
+	│       └── release.yml
+	├── .gitignore
 	├── anwendung
 	│   ├── build.gradle
 	│   └── src
@@ -68,6 +73,7 @@ Nach dem Entpacken der ZIP-Datei sieht Ihr Arbeitsverzeichnis so aus:
 	│   └── other
 	│       └── text.txt
 	├── README.txt
+	├── README-CI-CD.txt
 	├── build.gradle
 	└── settings.gradle
 
@@ -95,11 +101,14 @@ Es liegen nun weitere Dateien in Ihrem Arbeitsverzeichnis:
 │   ├── ...
 ├── gradlew
 ├── gradlew.bat
+├── .github ...
+├── .gitignore
 ├── anwendung ...
 ├── dbzugriff ...
 ├── gui ...
 ├── distribution ...
 ├── README.txt
+├── README-CI-CD.txt
 ├── build.gradle
 └── settings.gradle
 
