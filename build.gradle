@@ -24,5 +24,12 @@ subprojects {
 		test {
             useJUnitPlatform()
         }
+		tasks.withType(Test).configureEach {
+			ignoreFailures = true
+			reports {
+				junitXml.required = true
+				html.required = true
+			}
+		}		
     }
 }

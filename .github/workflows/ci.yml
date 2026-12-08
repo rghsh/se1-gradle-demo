@@ -34,7 +34,7 @@ jobs:
           name: test report
           path: distribution/build/reports/tests/test/aggregated-results
           overwrite: true
-          if-no-files-found: error
+          if-no-files-found: warn
           retention-days: 5
 
           

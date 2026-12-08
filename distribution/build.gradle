@@ -40,13 +40,25 @@ distributions {
     }
 }
 
+tasks.named('testAggregateTestReport') {
+    doLast {
+        println "Report: ${
+            layout.buildDirectory
+                  .file("reports/tests/test/aggregated-results/index.html")
+                  .get()
+                  .asFile
+        }"
+    }
+}
+
 tasks.named('distZip') {
     archiveFileName = "editor-${version}.zip"
 
     dependsOn(
         ':dbzugriff:build',
         ':anwendung:build',
-        ':gui:build'
+        ':gui:build',
+		':distribution:testAggregateTestReport'
     )
 	doLast {
     	def relPath = rootProject.projectDir.toPath()
