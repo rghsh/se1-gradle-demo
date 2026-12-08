@@ -13,7 +13,7 @@ public class TextService {
     }
 
     public String loadText() throws Exception {
-        return repository.load() + "X";
+        return repository.load();
     }
 
     public void saveText(String text) throws Exception {
