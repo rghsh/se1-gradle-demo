@@ -1,54 +1,66 @@
 package de.hsh.se1.gui;
 
 import de.hsh.se1.app.TextService;
-import javafx.application.Application;
-import javafx.scene.Scene;
-import javafx.scene.control.Button;
-import javafx.scene.control.TextArea;
-import javafx.scene.layout.BorderPane;
-import javafx.stage.Stage;
 
+import javax.swing.*;
+import java.awt.BorderLayout;
 import java.nio.file.Path;
 import java.nio.file.Paths;
 
-public class EditorApp extends Application {
+public class EditorApp {
 
-    @Override
-    public void start(Stage stage) throws Exception {
-		String fileName = getParameters()
-			.getNamed()
-			.getOrDefault("file", "text.txt");
-		
+    public static void main(String[] args) {
+        SwingUtilities.invokeLater(() -> {
+            try {
+                createAndShowGui(args);
+            } catch (Exception e) {
+                e.printStackTrace();
+            }
+        });
+    }
+
+    private static void createAndShowGui(String[] args) throws Exception {
+
+        String fileName = "text.txt";
+
+        for (String arg : args) {
+            if (arg.startsWith("--file=")) {
+                fileName = arg.substring("--file=".length());
+                break;
+            }
+        }
+
         Path file = Paths.get(fileName);
 
-        TextService service =
-                new TextService(file);
+        TextService service = new TextService(file);
 
-        TextArea textArea = new TextArea();
+        JFrame frame = new JFrame("Swing Text Editor");
+        frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+
+        JTextArea textArea = new JTextArea();
         textArea.setText(service.loadText());
 
-        Button save = new Button("Save");
-
-        save.setOnAction(event -> {
+        JButton saveButton = new JButton("Save");
+        saveButton.addActionListener(event -> {
             try {
                 service.saveText(textArea.getText());
             } catch (Exception ex) {
                 ex.printStackTrace();
+                JOptionPane.showMessageDialog(
+                        frame,
+                        "Fehler beim Speichern:\n" + ex.getMessage(),
+                        "Fehler",
+                        JOptionPane.ERROR_MESSAGE
+                );
             }
         });
 
-        BorderPane root = new BorderPane();
-        root.setCenter(textArea);
-        root.setBottom(save);
+        frame.setLayout(new BorderLayout());
+        frame.add(new JScrollPane(textArea), BorderLayout.CENTER);
+        frame.add(saveButton, BorderLayout.SOUTH);
 
-        Scene scene = new Scene(root, 400, 300);
-
-        stage.setTitle("JavaFX Text Editor");
-        stage.setScene(scene);
-        stage.show();
-    }
-
-    public static void main(String[] args) {
-		launch(args);
+        frame.setSize(400, 300);
+        frame.setLocationRelativeTo(null);
+        frame.setVisible(true);
     }
 }

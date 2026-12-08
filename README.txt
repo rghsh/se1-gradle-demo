@@ -2,8 +2,6 @@
 1. Vorbereitende Installationen
 ----------------------------------
 
-Sie benötigen ein lokal installiertes JDK, das JavaFX enthält. Ich empfehle das BellSoft Liberica JDK 17 (oder neuer) in der Full version (Bezugsquelle: https://bell-sw.com/pages/downloads/). Im folgenden gehe ich davon aus, dass Sie dieses JDK unter folgendem Pfad installiert haben: C:\PROGRA~1\Java\LibericaJDK-17-Full .
-
 Nach dem Entpacken der ZIP-Datei sieht Ihr Arbeitsverzeichnis so aus:
 	.
 	├── anwendung
@@ -67,6 +65,8 @@ Nach dem Entpacken der ZIP-Datei sieht Ihr Arbeitsverzeichnis so aus:
 
 Das kleine Softwareprojekt gliedert sich in drei Subprojekte anwendung, dbzugriff und gui. In jedem der drei Subprojekte gibt es einen Quelltextbaum für die eigentliche Komponente (src/main/java) und einen zugehörigen Baum für die Tests der Komponente (src/test/java). Unter distribution gibt es ein weiteres Teilprojekt, das sich mit dem Erstellen einer verteilfähigen ZIP-Datei des Gesamtprojekts beschäftigt. build.gradle und settings.gradle enthalten die Gradle-Anweisungen für den Neubau des Projekts.
 
+Sie benötigen zunächst ein lokal installiertes JavaSE JDK (Version 17 oder neuer), welches im Ausführungspfad liegt.
+
 Zunächst müssen Sie einmalig gradle in dem Arbeitsverzeichnis installieren. Wir verwenden den "Gradle wrapper". 
 
 Laden Sie eine aktuelle Gradle-Distribution von dieser Webseite herunter: https://gradle.org/releases/ . Wir nehmen an, dass Sie die Distribution gradle-9.9.3-bin.zip heruntergeladen haben. Oder verwenden Sie ein Kommando der folgenden Form:
@@ -74,7 +74,7 @@ Laden Sie eine aktuelle Gradle-Distribution von dieser Webseite herunter: https:
 
 Führen Sie auf der Console im Haupt-Arbeitsverzeichnis folgendes aus:
   unzip gradle-9.9.3-bin.zip
-  ./gradle-9.9.3/bin/gradle --no-daemon -Dorg.gradle.java.home=C:/PROGRA~1/Java/LibericaJDK-17-Full wrapper
+  ./gradle-9.9.3/bin/gradle --no-daemon wrapper
 
 Danach können Sie das Verzeichnis gradle-9.9.3 und auch die Distribution gradle-9.9.3-bin.zip wieder entfernen. 
   rm -rf ./gradle-9.9.3*
@@ -100,14 +100,14 @@ Hiervon benötigen Sie je nach System entweder das Shell-Skript gradlew oder das
 2. Build mit Gradle
 ----------------------------------
 
-./gradlew --no-daemon -Dorg.gradle.java.home=C:/PROGRA~1/Java/LibericaJDK-17-Full clean :distribution:distZip
+./gradlew --no-daemon clean :distribution:distZip
 
 Dieses Kommando führt die sog. "Tasks" clean und :distribution:distZip aus. 
 - Die Task clean wird für alle Subprojekte ausgeführt.
 - Die Task distzip wird durch das vorangestellten :distribution: nur für das distribution-Teilprojekt ausgeführt.
 
 Es erscheint:
-	$ ./gradlew --no-daemon -Dorg.gradle.java.home=C:/PROGRA~1/Java/LibericaJDK-17-Full clean :distribution:distZip
+	$ ./gradlew --no-daemon clean :distribution:distZip
 	Daemon will be stopped at the end of the build
 	> Task :anwendung:clean
 	> Task :dbzugriff:clean
@@ -283,10 +283,9 @@ Auspacken:
     unzip -d tmp distribution/build/distributions/editor-1.0.0.zip
 
 Ausführen:
-    C:/PROGRA~1/Java/LibericaJDK-17-Full/bin/java \
-	    -cp "tmp/editor-1.0.0/lib/*" \
-		de.hsh.se1.gui.EditorApp \
-		--file=tmp/editor-1.0.0/data/text.txt
+    java -cp "tmp/editor-1.0.0/lib/*" \
+		 de.hsh.se1.gui.EditorApp \
+		 --file=tmp/editor-1.0.0/data/text.txt
 
 Aufräumen:
     rm -rf ./tmp
