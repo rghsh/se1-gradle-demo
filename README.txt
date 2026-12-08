@@ -1,3 +1,10 @@
+Anleitung, um die Build-Pipeline auf dem eigenen Notebook nachzuvollziehen.
+
+0. Herunterladen
+----------------------------------
+
+Laden Sie die Datei GradleAufgabe.zip herunter.
+
 
 1. Vorbereitende Installationen
 ----------------------------------
@@ -65,7 +72,7 @@ Nach dem Entpacken der ZIP-Datei sieht Ihr Arbeitsverzeichnis so aus:
 
 Das kleine Softwareprojekt gliedert sich in drei Subprojekte anwendung, dbzugriff und gui. In jedem der drei Subprojekte gibt es einen Quelltextbaum für die eigentliche Komponente (src/main/java) und einen zugehörigen Baum für die Tests der Komponente (src/test/java). Unter distribution gibt es ein weiteres Teilprojekt, das sich mit dem Erstellen einer verteilfähigen ZIP-Datei des Gesamtprojekts beschäftigt. build.gradle und settings.gradle enthalten die Gradle-Anweisungen für den Neubau des Projekts.
 
-Sie benötigen zunächst ein lokal installiertes JavaSE JDK (Version 17 oder neuer), welches im Ausführungspfad liegt.
+Sie benötigen ein lokal installiertes JavaSE JDK (Version 17 oder neuer), welches im Ausführungspfad liegt.
 
 Zunächst müssen Sie einmalig gradle in dem Arbeitsverzeichnis installieren. Wir verwenden den "Gradle wrapper". 
 
@@ -230,9 +237,9 @@ Die eigentliche Auflösung der Abhängigkeiten passiert möglichst spät. Die An
 	from({
 		project(':gui').configurations.runtimeClasspath
 	})
-in der Datei build.gradle des Teilprojekts distribution ist ein sog. "Closure" (erkennbar an den {}) und liefert zunächst nur eine Beschreibung der Art: "Zum Zippen werden Dateien als Input herangezogen, die durch diese Closure beschrieben werden. Erst später, unmittelbar vor der Ausführung des ZIP-Kommandos, wird die Closure ausgeführt und dabei die Liste der Dateien ermittelt, die als Input herangezogen werden.". Erst wenn die Dateien tatsächlich benötigt werden, wird die Konfiguration aufgelöst. Dann ermittelt Gradle: gui.jar, anwendung.jar, dbzugriff.jar, commons-logging.jar, javafx-controls.jar, ...  Das nennt man lazy resolution.
+in der Datei build.gradle des Teilprojekts distribution ist ein sog. "Closure" (erkennbar an den {}) und liefert zunächst nur eine Beschreibung der Art: "Zum Zippen werden Dateien als Input herangezogen, die durch diese Closure beschrieben werden. Erst später, unmittelbar vor der Ausführung des ZIP-Kommandos, wird die Closure ausgeführt und dabei die Liste der Dateien ermittelt, die als Input herangezogen werden.". Erst wenn die Dateien tatsächlich benötigt werden, wird die Konfiguration aufgelöst. Dann ermittelt Gradle: gui.jar, anwendung.jar, dbzugriff.jar, commons-logging.jar. Das nennt man lazy resolution.
 
-Als Abhängigkeiten werden auch explizite "dependsOn" Angaben wie in der Task distZip in build.gradle im distributions-Teilprojekt ausgewertet. Dabei bedeutet dependsOn(':dbzugriff:build'), dass die Task "distZip" von der Task namens "build" im Teilprojekt "dbzugriff" abhängt. Im Modellgraphen wird also :dbzugriff:build vor der Task :distributions:distzip ausgeführt. Die Task "build" wiederum ist abhängig von den Tasks "jar" und "test", so dass zuerst die Anwendungskomponenten gebaut und getestet werden, bevor die auslieferungsfähige ZIP-Datei erstellt wird.
+Als Abhängigkeiten werden auch explizite "dependsOn" Angaben wie in der Task distZip in build.gradle im distributions-Teilprojekt ausgewertet. Dabei bedeutet dependsOn(':dbzugriff:build'), dass die Task "distZip" von der Task namens "build" im Teilprojekt "dbzugriff" abhängt. Im Modellgraphen wird also :dbzugriff:build vor der Task :distributions:distZip ausgeführt. Die Task "build" wiederum ist abhängig von den Tasks "jar" und "test", so dass zuerst die Anwendungskomponenten gebaut und getestet werden, bevor die auslieferungsfähige ZIP-Datei erstellt wird.
 
 So oder so ähnlich funktionieren viele Buildwerkzeuge (make, ant, maven, ...), indem sie Abhängigkeiten, die in einem Build-File deklariert wurden, berücksichtigen und die Reihenfolge beim Bau entsprechend planen.
 
@@ -269,7 +276,7 @@ Und dies hier:
 			mavenCentral()
 		}
 	}
-legt für alle vier Teilprojekte die sog. Maven-Koordinaten für Gruppe und Version fest und dass Abhängigkeiten (wie Apache Commons Logging) auf Maven Central gefunden werden können.
+legt für alle vier Teilprojekte die sog. Maven-Koordinaten für Gruppe und Version fest und dass externe Abhängigkeiten (wie Apache Commons Logging) auf Maven Central gefunden werden können.
 
 
 
