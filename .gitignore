@@ -1,0 +1,17 @@
+# Gradle Build Files
+**/.gradle/
+**/build/
+
+# Eclipse Project Files
+.classpath
+.project
+.settings/
+bin/
+
+# Intellij Project Files
+.idea/
+*.iml
+
+
+out/
+classes/

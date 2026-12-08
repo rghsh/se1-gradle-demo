@@ -1,5 +1,21 @@
 plugins {
     id 'distribution'
+    id 'test-report-aggregation'
+	id 'base'
+}
+
+reporting {
+    reports {
+        testAggregateTestReport(AggregateTestReport) {
+            testSuiteName = "test"
+        }
+    }
+}
+
+dependencies {
+    testReportAggregation project(':dbzugriff')
+    testReportAggregation project(':anwendung')
+    testReportAggregation project(':gui')
 }
 
 distributions {

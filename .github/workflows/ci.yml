@@ -28,3 +28,13 @@ jobs:
       - name: Build Distribution
         run: ./gradlew --no-daemon clean build
 
+      - name: Upload Test Report
+        uses: actions/upload-artifact@v7
+        with:
+          name: test report
+          path: distribution/build/reports/tests/test/aggregated-results
+          overwrite: true
+          if-no-files-found: error
+          retention-days: 5
+
+          
