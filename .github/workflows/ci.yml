@@ -33,7 +33,11 @@ jobs:
         uses: actions/upload-artifact@v7
         with:
           name: test report
-          path: */build/reports/tests/test
+          path: |
+            gui/build/reports/tests/test
+            anwendung/build/reports/tests/test
+            dbzugriff/build/reports/tests/test
+            distribution/build/reports/tests/test
           overwrite: true
           if-no-files-found: warn
           retention-days: 5
